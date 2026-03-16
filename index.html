@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fresh Grocery Shop</title>
+<style>
+body{font-family:Arial;background:#f4f4f4;text-align:center}
+h1{color:green}
+.card{
+background:white;
+width:300px;
+margin:auto;
+padding:20px;
+box-shadow:0 0 10px gray;
+border-radius:10px
+}
+</style>
+</head>
+
+<body>
+
+<h1>🛒 Fresh Grocery Shop</h1>
+
+<div class="card">
+<h3>Today's Items</h3>
+<ul id="items"></ul>
+</div>
+
+<script>
+
+let data = JSON.parse(localStorage.getItem("grocery")) || [];
+
+let list = document.getElementById("items");
+
+data.forEach(item=>{
+let li=document.createElement("li");
+li.innerHTML=item.name+" - ₹"+item.price;
+list.appendChild(li);
+});
+
+</script>
+
+</body>
+</html>
